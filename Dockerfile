@@ -20,6 +20,7 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 COPY wallet /app/wallet
+COPY keystore.p12 /app/keystore.p12s
 
 # Puerto interno donde escucha ms-lab
 EXPOSE 8082
