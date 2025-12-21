@@ -19,6 +19,7 @@ FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
+COPY wallet /app/wallet
 
 # Puerto interno donde escucha ms-lab
 EXPOSE 8082
