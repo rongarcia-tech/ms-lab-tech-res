@@ -1,6 +1,8 @@
 package cl.duoc.ms_res.repositorio;
 
 import cl.duoc.ms_res.entidades.LabResult;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
@@ -15,5 +17,5 @@ public interface LabResultRepository extends JpaRepository<LabResult, Long> {
 
     boolean existsByOrderExternalId(UUID orderExternalId);
 
-    List<LabResult> findAllByLabCodeOrderByCreatedAtDesc(String labCode);
+    Page<LabResult> findAllByLabCodeOrderByCreatedAtDesc(String labCode, Pageable pageable);
 }

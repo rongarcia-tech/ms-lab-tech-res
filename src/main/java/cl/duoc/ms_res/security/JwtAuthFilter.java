@@ -40,7 +40,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     public JwtAuthFilter(JwtAuthProperties props) {
         try {
             this.props = props;
-
+            System.out.println("JwtAuthFilterJwtAuthFilter");
             // 1) HTTP retriever con timeouts y límite de tamaño
             ResourceRetriever retriever = new DefaultResourceRetriever(
                     2000,              // connect timeout ms
@@ -125,6 +125,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 .collect(Collectors.toSet());
 
         JwtUser principal = new JwtUser(subject, userId, Set.copyOf(roles), labCode);
+        System.out.println("LLego UsernamePasswordAuthenticationToken");
         return new UsernamePasswordAuthenticationToken(principal, null, authorities);
     }
 

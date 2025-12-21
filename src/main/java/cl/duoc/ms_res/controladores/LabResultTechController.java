@@ -1,7 +1,11 @@
 package cl.duoc.ms_res.controladores;
 
+import cl.duoc.ms_res.config.PageResponse;
 import cl.duoc.ms_res.dtos.response.LabResultResponse;
 import cl.duoc.ms_res.servicios.LabResultService;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,8 +35,10 @@ public class LabResultTechController {
 
     // TECH: lista sus resultados (filtra por labCode del JWT). ADMIN: lista todo (como lo dejé arriba).
     @GetMapping
-    public List<LabResultResponse> listMyLabResults() {
-        return service.listMyLabResults();
+    public PageResponse<LabResultResponse> listMyLabResults(
+            @ParameterObject @PageableDefault(size = 20, sort = "createdAt") Pageable pageable) {
+        PageResponse<LabResultResponse> page = PageResponse.from(service.listMyLabResults(pageable));
+        return page;
     }
 }
 

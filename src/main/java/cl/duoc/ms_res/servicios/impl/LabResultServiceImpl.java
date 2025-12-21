@@ -10,6 +10,8 @@ import cl.duoc.ms_res.repositorio.LabResultRepository;
 import cl.duoc.ms_res.security.JwtUser;
 import cl.duoc.ms_res.security.SecurityUtils;
 import cl.duoc.ms_res.servicios.LabResultService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -94,11 +96,11 @@ public class LabResultServiceImpl implements LabResultService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<LabResultResponse> listMyLabResults() {
+    public Page<LabResultResponse> listMyLabResults(Pageable pageable) {
 
         // ADMIN: si quieres que vea todo (como lo dejé antes)
         if (SecurityUtils.hasRole("ADMIN")) {
-            return repository.findAll().stream().map(LabResultMapper::toResponse).toList();
+            return repository.findAll(pageable).map(LabResultMapper::toResponse);
         }
 
         // TECH: filtra por labCode del JWT (principal JwtUser)
@@ -108,10 +110,8 @@ public class LabResultServiceImpl implements LabResultService {
         }
 
         String myLabCode = requireLabCode(user);
-        return repository.findAllByLabCodeOrderByCreatedAtDesc(myLabCode)
-                .stream()
-                .map(LabResultMapper::toResponse)
-                .toList();
+        return repository.findAllByLabCodeOrderByCreatedAtDesc(myLabCode, pageable)
+                .map(LabResultMapper::toResponse);
     }
 
     // ----------- Helpers internos del service (NO helper externo) -----------
